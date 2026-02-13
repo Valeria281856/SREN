@@ -1,0 +1,32 @@
+ninja_required_version = 1.3
+cxx = c++
+nvcc = /usr/local/cuda-11.3/bin/nvcc
+
+cflags = -pthread -B /home/anaconda3/envs/DViN/compiler_compat -Wno-unused-result -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /home/anaconda3/envs/DViN/include -I/home/anaconda3/envs/DViN/include -fPIC -O2 -isystem /home/anaconda3/envs/DViN/include -fPIC -DWITH_CUDA -I/data2/lv/sren/utils/DCN/src -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/torch/csrc/api/include -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/TH -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/THC -I/usr/local/cuda-11.3/include -I/home/anaconda3/envs/DViN/include/python3.9 -c
+post_cflags = -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=DCN -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++14
+cuda_cflags = -DWITH_CUDA -I/data2/lv/sren/utils/DCN/src -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/torch/csrc/api/include -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/TH -I/home/anaconda3/envs/DViN/lib/python3.9/site-packages/torch/include/THC -I/usr/local/cuda-11.3/include -I/home/anaconda3/envs/DViN/include/python3.9 -c
+cuda_post_cflags = -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=DCN -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_86,code=compute_86 -gencode=arch=compute_86,code=sm_86 -std=c++14
+ldflags = 
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+rule cuda_compile
+  depfile = $out.d
+  deps = gcc
+  command = $nvcc  $cuda_cflags -c $in -o $out $cuda_post_cflags
+
+
+
+build /data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cpu/deform_conv2d_cpu.o: compile /data2/lv/sren/utils/DCN/src/cpu/deform_conv2d_cpu.cpp
+build /data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cpu/modulated_deform_conv2d_cpu.o: compile /data2/lv/sren/utils/DCN/src/cpu/modulated_deform_conv2d_cpu.cpp
+build /data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cuda/deform_conv2d_cuda.o: cuda_compile /data2/lv/sren/utils/DCN/src/cuda/deform_conv2d_cuda.cu
+build /data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cuda/modulated_deform_conv2d_cuda.o: cuda_compile /data2/lv/sren/utils/DCN/src/cuda/modulated_deform_conv2d_cuda.cu
+build /data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/vision.o: compile /data2/lv/sren/utils/DCN/src/vision.cpp
+
+
+
+
+

@@ -1,0 +1,6 @@
+# ninja log v5
+0	4469	1770952818801759072	/data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cpu/deform_conv2d_cpu.o	a6d7bdb07ff559ca
+0	4499	1770952818833757920	/data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cpu/modulated_deform_conv2d_cpu.o	9b2c9f2b8cadb70f
+1	12888	1770952827217457109	/data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cuda/deform_conv2d_cuda.o	2f5ceb8cc2f47347
+1	12950	1770952827277454962	/data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/vision.o	65b5aa2156b46bee
+1	13173	1770952827505446803	/data2/lv/sren/utils/DCN/build/temp.linux-x86_64-cpython-39/data2/lv/sren/utils/DCN/src/cuda/modulated_deform_conv2d_cuda.o	d4c39204354d5d4f
